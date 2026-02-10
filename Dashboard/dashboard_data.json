@@ -1,0 +1,288 @@
+{
+  "summary": {
+    "total_sales": 2261536.7827,
+    "total_orders": 4922,
+    "total_customers": 793,
+    "avg_order_value": 459.4751691791954,
+    "repeat_customer_rate": 98.36065573770492
+  },
+  "regional": {
+    "West": {
+      "sales": 710219.6845,
+      "orders": 1587,
+      "customers": 681,
+      "pct": 31.4
+    },
+    "East": {
+      "sales": 669518.726,
+      "orders": 1369,
+      "customers": 669,
+      "pct": 29.6
+    },
+    "Central": {
+      "sales": 492646.9132,
+      "orders": 1156,
+      "customers": 626,
+      "pct": 21.8
+    },
+    "South": {
+      "sales": 389151.459,
+      "orders": 810,
+      "customers": 509,
+      "pct": 17.2
+    }
+  },
+  "segments": {
+    "Consumer": {
+      "sales": 1148060.531,
+      "customers": 409,
+      "avg_customer_value": 2806.9939633251834,
+      "pct": 50.8
+    },
+    "Corporate": {
+      "sales": 688494.0748000001,
+      "customers": 236,
+      "avg_customer_value": 2917.3477745762716,
+      "pct": 30.4
+    },
+    "Home Office": {
+      "sales": 424982.1769,
+      "customers": 148,
+      "avg_customer_value": 2871.5011952702703,
+      "pct": 18.8
+    }
+  },
+  "categories": {
+    "Technology": {
+      "sales": 827455.873,
+      "products": 404,
+      "pct": 36.6
+    },
+    "Furniture": {
+      "sales": 728658.5757,
+      "products": 375,
+      "pct": 32.2
+    },
+    "Office Supplies": {
+      "sales": 705422.334,
+      "products": 1082,
+      "pct": 31.2
+    }
+  },
+  "top_products": {
+    "1": {
+      "name": "Canon imageCLASS 2200 Advanced Copier",
+      "sales": 61599.824
+    },
+    "2": {
+      "name": "Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind",
+      "sales": 27453.384000000002
+    },
+    "3": {
+      "name": "Cisco TelePresence System EX90 Videoconferencing Unit",
+      "sales": 22638.48
+    },
+    "4": {
+      "name": "HON 5400 Series Task Chairs for Big and Tall",
+      "sales": 21870.576
+    },
+    "5": {
+      "name": "GBC DocuBind TL300 Electric Binding System",
+      "sales": 19823.479
+    },
+    "6": {
+      "name": "GBC Ibimaster 500 Manual ProClick Binding System",
+      "sales": 19024.5
+    },
+    "7": {
+      "name": "Hewlett Packard LaserJet 3310 Copier",
+      "sales": 18839.686
+    },
+    "8": {
+      "name": "HP Designjet T520 Inkjet Large Format Printer - 24\" Color",
+      "sales": 18374.895
+    },
+    "9": {
+      "name": "GBC DocuBind P400 Electric Binding System",
+      "sales": 17965.068
+    },
+    "10": {
+      "name": "High Speed Automatic Electric Letter Opener",
+      "sales": 17030.311999999998
+    }
+  },
+  "top_customers": {
+    "1": {
+      "name": "Sean Miller",
+      "sales": 25043.05,
+      "orders": 5
+    },
+    "2": {
+      "name": "Tamara Chand",
+      "sales": 19052.218,
+      "orders": 5
+    },
+    "3": {
+      "name": "Raymond Buch",
+      "sales": 15117.339,
+      "orders": 6
+    },
+    "4": {
+      "name": "Tom Ashbrook",
+      "sales": 14595.62,
+      "orders": 4
+    },
+    "5": {
+      "name": "Adrian Barton",
+      "sales": 14473.570999999998,
+      "orders": 10
+    },
+    "6": {
+      "name": "Ken Lonsdale",
+      "sales": 14175.229000000001,
+      "orders": 12
+    },
+    "7": {
+      "name": "Sanjit Chand",
+      "sales": 14142.333999999999,
+      "orders": 9
+    },
+    "8": {
+      "name": "Hunter Lopez",
+      "sales": 12873.297999999999,
+      "orders": 6
+    },
+    "9": {
+      "name": "Sanjit Engle",
+      "sales": 12209.438000000002,
+      "orders": 11
+    },
+    "10": {
+      "name": "Christopher Conant",
+      "sales": 12129.072000000002,
+      "orders": 5
+    },
+    "11": {
+      "name": "Todd Sumrall",
+      "sales": 11891.751,
+      "orders": 6
+    },
+    "12": {
+      "name": "Greg Tran",
+      "sales": 11820.119999999999,
+      "orders": 11
+    },
+    "13": {
+      "name": "Becky Martin",
+      "sales": 11789.63,
+      "orders": 4
+    },
+    "14": {
+      "name": "Seth Vernon",
+      "sales": 11470.949999999999,
+      "orders": 10
+    },
+    "15": {
+      "name": "Caroline Jumper",
+      "sales": 11164.974,
+      "orders": 8
+    },
+    "16": {
+      "name": "Clay Ludtke",
+      "sales": 10880.546,
+      "orders": 12
+    },
+    "17": {
+      "name": "Maria Etezadi",
+      "sales": 10663.728000000001,
+      "orders": 10
+    },
+    "18": {
+      "name": "Karen Ferguson",
+      "sales": 10604.266,
+      "orders": 7
+    },
+    "19": {
+      "name": "Bill Shonely",
+      "sales": 10501.653,
+      "orders": 5
+    },
+    "20": {
+      "name": "Edward Hooks",
+      "sales": 9940.380000000001,
+      "orders": 10
+    }
+  },
+  "monthly_sales": {
+    "2015-01": 14205.707,
+    "2015-02": 4519.892,
+    "2015-03": 55205.797,
+    "2015-04": 27906.855,
+    "2015-05": 23644.303,
+    "2015-06": 34322.9356,
+    "2015-07": 33781.543,
+    "2015-08": 27117.5365,
+    "2015-09": 81623.5268,
+    "2015-10": 31453.393,
+    "2015-11": 77907.66070000001,
+    "2015-12": 68167.0585,
+    "2016-01": 18066.9576,
+    "2016-02": 11951.411,
+    "2016-03": 32339.3184,
+    "2016-04": 34154.4685,
+    "2016-05": 29959.5305,
+    "2016-06": 23599.374,
+    "2016-07": 28608.259000000002,
+    "2016-08": 36818.3422,
+    "2016-09": 63133.606,
+    "2016-10": 31011.7375,
+    "2016-11": 75249.3995,
+    "2016-12": 74543.6012,
+    "2017-01": 18542.490999999998,
+    "2017-02": 22978.815,
+    "2017-03": 51165.059,
+    "2017-04": 38679.767,
+    "2017-05": 56656.908,
+    "2017-06": 39724.486,
+    "2017-07": 38320.783,
+    "2017-08": 30542.2003,
+    "2017-09": 69193.3909,
+    "2017-10": 59583.033,
+    "2017-11": 79066.4958,
+    "2017-12": 95739.121,
+    "2018-01": 43476.474,
+    "2018-02": 19920.9974,
+    "2018-03": 58863.4128,
+    "2018-04": 35541.9101,
+    "2018-05": 43825.9822,
+    "2018-06": 48190.7277,
+    "2018-07": 44825.104,
+    "2018-08": 62837.848,
+    "2018-09": 86152.888,
+    "2018-10": 77448.1312,
+    "2018-11": 117938.155,
+    "2018-12": 83030.3888
+  },
+  "shipping": {
+    "Standard Class": {
+      "sales": 1340831.307,
+      "orders": 2945,
+      "pct": 59.3
+    },
+    "Second Class": {
+      "sales": 449914.1794,
+      "orders": 944,
+      "pct": 19.9
+    },
+    "First Class": {
+      "sales": 345572.2573,
+      "orders": 772,
+      "pct": 15.3
+    },
+    "Same Day": {
+      "sales": 125219.039,
+      "orders": 261,
+      "pct": 5.5
+    }
+  }
+}
