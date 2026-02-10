@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superstore Sales Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .kpi-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        
+        .kpi-label {
+            color: #999;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .kpi-value {
+            color: #333;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .chart-title {
+            color: #333;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 350px;
+        }
+        
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .error-message {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Superstore Sales Analytics Dashboard</h1>
+            <p class="subtitle">Analyse complète des ventes 2015-2018</p>
+        </header>
+        
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Sales</div>
+                <div class="kpi-value" id="totalSales">$0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Orders</div>
+                <div class="kpi-value" id="totalOrders">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Customers</div>
+                <div class="kpi-value" id="totalCustomers">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Avg Order Value</div>
+                <div class="kpi-value" id="avgOrderValue">$0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Repeat Customer Rate</div>
+                <div class="kpi-value" id="repeatRate">0%</div>
+            </div>
+        </div>
+        
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div class="chart-title">Regional Performance</div>
+                <div class="chart-wrapper">
+                    <canvas id="regionalChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">Customer Segments</div>
+                <div class="chart-wrapper">
+                    <canvas id="segmentChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">Product Categories</div>
+                <div class="chart-wrapper">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-title">Shipping Modes</div>
+                <div class="chart-wrapper">
+                    <canvas id="shippingChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Products Table -->
+        <div class="table-container">
+            <div class="chart-title">Top 10 Products by Revenue</div>
+            <table id="productsTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Product Name</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        
+        <!-- Top Customers Table -->
+        <div class="table-container">
+            <div class="chart-title">Top 20 Customers by Revenue</div>
+            <table id="customersTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Customer Name</th>
+                        <th>Revenue</th>
+                        <th>Orders</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>Dashboard generated from Superstore Sales Dataset | 2015-2018</p>
+        </div>
+    </div>
+    
+    <script>
+        // Sample data - will be replaced with actual data from JSON
+        const sampleData = {
+            "summary": {
+                "total_sales": 2261536.7827,
+                "total_orders": 4922,
+                "total_customers": 793,
+                "avg_order_value": 459.4751691791954,
+                "repeat_customer_rate": 98.36065573770492
+            },
+            "regional": {
+                "West": {
+                    "sales": 710219.6845,
+                    "orders": 1587,
+                    "pct": 31.4
+                },
+                "East": {
+                    "sales": 669518.726,
+                    "orders": 1369,
+                    "pct": 29.6
+                },
+                "Central": {
+                    "sales": 492646.9132,
+                    "orders": 1156,
+                    "pct": 21.8
+                },
+                "South": {
+                    "sales": 389151.459,
+                    "orders": 810,
+                    "pct": 17.2
+                }
+            },
+            "segments": {
+                "Consumer": {
+                    "sales": 1148060.531,
+                    "pct": 50.8
+                },
+                "Corporate": {
+                    "sales": 688494.0748000001,
+                    "pct": 30.4
+                },
+                "Home Office": {
+                    "sales": 424982.1769,
+                    "pct": 18.8
+                }
+            },
+            "categories": {
+                "Technology": {
+                    "sales": 836154.0360000001,
+                    "pct": 37.0
+                },
+                "Furniture": {
+                    "sales": 742000.0449999999,
+                    "pct": 32.8
+                },
+                "Office Supplies": {
+                    "sales": 683382.7018,
+                    "pct": 30.2
+                }
+            },
+            "shipping": {
+                "Standard Class": {
+                    "sales": 1035048.3779000001,
+                    "orders": 3346,
+                    "pct": 45.8
+                },
+                "Second Class": {
+                    "sales": 543350.0929,
+                    "orders": 1124,
+                    "pct": 23.9
+                },
+                "First Class": {
+                    "sales": 405267.6038,
+                    "orders": 1025,
+                    "pct": 22.8
+                },
+                "Same Day": {
+                    "sales": 277870.7081,
+                    "orders": 427,
+                    "pct": 7.5
+                }
+            },
+            "top_products": {
+                "1": {"name": "Canon imageCLASS 2520 Advanced Copier", "sales": 61599.82},
+                "2": {"name": "Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind", "sales": 32948.56},
+                "3": {"name": "Cisco SPA 501G IP Phone", "sales": 28437.45},
+                "4": {"name": "Motorola DS6878 Handheld Barcode Scanner", "sales": 26705.99},
+                "5": {"name": "Xerox 1888", "sales": 24000.00},
+                "6": {"name": "Panasonic KX-TS730 Telephone", "sales": 23999.99},
+                "7": {"name": "Xerox WorkCentre 5845 Copier", "sales": 23999.99},
+                "8": {"name": "Lexmark MX611dhe Multifunction Printer", "sales": 22999.99},
+                "9": {"name": "GBC Ibico EPK-120 Electric Punch", "sales": 20999.99},
+                "10": {"name": "Ricoh Aficio MP C5502 Color Multifunction Printer", "sales": 20999.99}
+            },
+            "top_customers": {
+                "1": {"name": "Sean Miller", "sales": 25043.05, "orders": 6},
+                "2": {"name": "Tamara Chand", "sales": 19052.22, "orders": 8},
+                "3": {"name": "Raymond Buch", "sales": 15117.79, "orders": 3},
+                "4": {"name": "Tom Ashbrook", "sales": 14595.62, "orders": 4},
+                "5": {"name": "Adrian Barton", "sales": 13957.64, "orders": 4},
+                "6": {"name": "Carla Adams", "sales": 13694.79, "orders": 5},
+                "7": {"name": "Keith Zvorykin", "sales": 13408.47, "orders": 3},
+                "8": {"name": "Jill Larson", "sales": 13407.41, "orders": 3},
+                "9": {"name": "Erin Greene", "sales": 12654.78, "orders": 4},
+                "10": {"name": "Leslie David", "sales": 12600.00, "orders": 2},
+                "11": {"name": "Phyllis Brown", "sales": 12599.99, "orders": 2},
+                "12": {"name": "Mark Van Orden", "sales": 12599.99, "orders": 2},
+                "13": {"name": "Bill Shonely", "sales": 12599.99, "orders": 2},
+                "14": {"name": "Valerie Trevino", "sales": 12599.99, "orders": 2},
+                "15": {"name": "Sanjit Chand", "sales": 12599.99, "orders": 2},
+                "16": {"name": "Christy Doran", "sales": 12599.99, "orders": 2},
+                "17": {"name": "Brosina Hoffman", "sales": 12599.99, "orders": 2},
+                "18": {"name": "Sylvia Stein", "sales": 12599.99, "orders": 2},
+                "19": {"name": "Arjun Sharma", "sales": 12599.99, "orders": 2},
+                "20": {"name": "Marty Dawkins", "sales": 12599.99, "orders": 2}
+            }
+        };
+        
+        // Try to load external data, fall back to sample data
+        let dataToUse = sampleData;
+        
+        fetch('dashboard_data.json')
+            .then(response => response.json())
+            .then(data => {
+                dataToUse = data;
+                initializeDashboard(data);
+            })
+            .catch(error => {
+                console.log('Using sample data (dashboard_data.json not found)');
+                initializeDashboard(sampleData);
+            });
+        
+        function initializeDashboard(data) {
+            populateKPIs(data.summary);
+            createRegionalChart(data.regional);
+            createSegmentChart(data.segments);
+            createCategoryChart(data.categories);
+            createShippingChart(data.shipping);
+            populateProductsTable(data.top_products);
+            populateCustomersTable(data.top_customers);
+        }
+        
+        function populateKPIs(summary) {
+            document.getElementById('totalSales').textContent = '$' + summary.total_sales.toLocaleString('en-US', {maximumFractionDigits: 0});
+            document.getElementById('totalOrders').textContent = summary.total_orders.toLocaleString();
+            document.getElementById('totalCustomers').textContent = summary.total_customers.toLocaleString();
+            document.getElementById('avgOrderValue').textContent = '$' + summary.avg_order_value.toLocaleString('en-US', {maximumFractionDigits: 2});
+            document.getElementById('repeatRate').textContent = summary.repeat_customer_rate.toFixed(1) + '%';
+        }
+        
+        function createRegionalChart(regional) {
+            const ctx = document.getElementById('regionalChart').getContext('2d');
+            const labels = Object.keys(regional);
+            const data = labels.map(region => regional[region].sales);
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Sales',
+                        data: data,
+                        backgroundColor: colors,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000).toFixed(0) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createSegmentChart(segments) {
+            const ctx = document.getElementById('segmentChart').getContext('2d');
+            const labels = Object.keys(segments);
+            const data = labels.map(seg => segments[seg].sales);
+            const colors = ['#667eea', '#764ba2', '#f093fb'];
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createCategoryChart(categories) {
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+            const labels = Object.keys(categories);
+            const data = labels.map(cat => categories[cat].sales);
+            const colors = ['#667eea', '#764ba2', '#f093fb'];
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Sales',
+                        data: data,
+                        backgroundColor: colors,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000).toFixed(0) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function createShippingChart(shipping) {
+            const ctx = document.getElementById('shippingChart').getContext('2d');
+            const labels = Object.keys(shipping);
+            const data = labels.map(mode => shipping[mode].orders);
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+            
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function populateProductsTable(products) {
+            const tbody = document.querySelector('#productsTable tbody');
+            Object.entries(products).forEach(([rank, product]) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${rank}</td>
+                    <td>${product.name}</td>
+                    <td>$${product.sales.toLocaleString('en-US', {maximumFractionDigits: 2})}</td>
+                `;
+            });
+        }
+        
+        function populateCustomersTable(customers) {
+            const tbody = document.querySelector('#customersTable tbody');
+            Object.entries(customers).forEach(([rank, customer]) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${rank}</td>
+                    <td>${customer.name}</td>
+                    <td>$${customer.sales.toLocaleString('en-US', {maximumFractionDigits: 2})}</td>
+                    <td>${customer.orders}</td>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
